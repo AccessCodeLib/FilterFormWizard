@@ -32,7 +32,7 @@ jobs:
     - name: "Create versioned ZIP file"
       run: |
         $zipName = "ACLibFilterFormWizard_${{ github.event.release.tag_name }}.zip"
-        Compress-Archive -Path .\access-add-in\* -DestinationPath $zipName
+        Compress-Archive -Path .\access-add-in\*.accda -DestinationPath $zipName
         echo "ZIP_NAME=$zipName" | Out-File -FilePath $env:GITHUB_ENV -Append
 
     - name: "Upload ZIP to GitHub Release"
@@ -69,7 +69,7 @@ jobs:
         $ErrorActionPreference = "Stop"
 
         # get current release notes
-        $oldBody = gh release view $env:TAG --repo $env:REPO --json body --template "{{.body}}"
+        $oldBody = (gh release view $env:TAG --repo $env:REPO --json body --template "{{.body}}") -join "`n"
 
         # build Attestation URL
         $attestationId = "${{ steps.attestation.outputs.attestation-id }}"
