@@ -15,7 +15,7 @@ Option Explicit
 Option Private Module
 
 'Version
-Private Const APPLICATION_VERSION As String = "1.8.5" '2025-06
+Private Const APPLICATION_VERSION As String = "1.8.7" '2026-12
 #Const USE_CLASS_APPLICATIONHANDLER_APPFILE = 1
 #Const USE_CLASS_APPLICATIONHANDLER_VERSION = 1
 
