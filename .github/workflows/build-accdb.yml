@@ -35,6 +35,7 @@ jobs:
         source-dir: "source"
         target-dir: "access-add-in"
         file-name: "ACLibFilterFormWizard.accda"
+        app-config: "deployment/AddIn-Config.json"
       timeout-minutes: 10
 
     - name: "Upload Build Artifact"
